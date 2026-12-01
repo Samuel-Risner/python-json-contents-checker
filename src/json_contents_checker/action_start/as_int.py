@@ -1,6 +1,11 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
+from ..actions.int.greater_equal import ActionIntGreaterEqual
+from ..actions.int.greater import ActionIntGreater
+from ..actions.int.lesser_equal import ActionIntLesserEqual
+from ..actions.int.lesser import ActionIntLesser
+
 from .actionStartInterface import ActionStartInterface
 
 if TYPE_CHECKING:
@@ -15,6 +20,22 @@ class ActionStartAsInt(ActionStartInterface):
     def __init__(self, checker: Checker) -> None:
         self._actions: list[ActionIntInterface] = []
         self._checker = checker
+
+    def greater_equal(self, ge: int):
+        self._actions.append(ActionIntGreaterEqual(ge))
+        return self
+
+    def greater(self, g: int):
+        self._actions.append(ActionIntGreater(g))
+        return self
+
+    def lesser_equal(self, le: int):
+        self._actions.append(ActionIntLesserEqual(le))
+        return self
+
+    def lesser(self, l: int):
+            self._actions.append(ActionIntLesser(l))
+            return self
 
     def next_key(self, key: str) -> KeyInspector:
         return self._checker._next_key(key) # pyright: ignore[reportPrivateUsage]
