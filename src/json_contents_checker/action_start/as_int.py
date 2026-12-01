@@ -50,6 +50,4 @@ class ActionStartAsInt(ActionStartInterface):
         }
 
         for action in self._actions:
-            res = action.execute(key, value)
-
-            if res is not None: return res
+            if (res := action.execute(key, value)) is not None: return res
