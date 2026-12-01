@@ -4,6 +4,8 @@ from typing import TYPE_CHECKING, Any
 from .actionStartInterface import ActionStartInterface
 from ..actions.str.min_len import ActionStrMinLen
 from ..actions.str.max_len import ActionStrMaxLen
+from ..actions.str.only_chars import ActionStrOnlyChars
+from ..actions.str.no_char import ActionStrNoChars
 
 if TYPE_CHECKING:
     from ..check_error import CheckError
@@ -24,6 +26,14 @@ class ActionStartAsStr(ActionStartInterface):
 
     def max_len(self, l: int):
         self._actions.append(ActionStrMaxLen(l))
+        return self
+
+    def only_chars(self, valid_chars: str):
+        self._actions.append(ActionStrOnlyChars(valid_chars))
+        return self
+
+    def no_chars(self, invalid_chars: str):
+        self._actions.append(ActionStrNoChars(invalid_chars))
         return self
 
     def next_key(self, key: str) -> KeyInspector:
