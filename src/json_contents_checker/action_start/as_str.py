@@ -9,7 +9,7 @@ if TYPE_CHECKING:
     from ..check_error import CheckError
     from ..checker import Checker
     from ..key_inspector import KeyInspector
-    from ..actions.str.min_len import ActionStrInterface
+    from ..actions.str.action_str_interface import ActionStrInterface
 
 
 class ActionStartAsStr(ActionStartInterface):
@@ -35,7 +35,7 @@ class ActionStartAsStr(ActionStartInterface):
     def _check(self, key: str, value: Any) -> None | CheckError:
         if not isinstance(value, str): return {
             'key': key,
-            'error': "str: not a str"
+            'error': "str: not of type str"
         }
 
         for action in self._actions:
