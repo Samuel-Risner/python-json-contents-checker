@@ -15,5 +15,5 @@ class ActionStrMinLen(ActionStrInterface):
     def execute(self, key: str, value: str) -> None | CheckError:
         if len(value) < self._min_len: return {
             'key': key,
-            'error': "str: min_len"
+            'error': "str: min len"
         }
