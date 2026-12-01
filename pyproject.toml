@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "json-contents-checker"
+version = "0.0.1"
+authors = [
+  { name="Samuel Risner" },
+]
+description = "Python library that makes checking user arguments easy"
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+license = "AGPL-3.0"
+license-files = ["LICENSE"]
+
+[project.urls]
+Homepage = "https://github.com/Samuel-Risner/python-json-contents-checker"
+Issues = "https://github.com/Samuel-Risner/python-json-contents-checker/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package.find]
+where = ["src"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
