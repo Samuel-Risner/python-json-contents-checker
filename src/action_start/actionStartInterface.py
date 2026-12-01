@@ -1,0 +1,23 @@
+from __future__ import annotations
+from abc import ABC, abstractmethod
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from src.check_error import CheckError
+    from src.checker import Checker
+    from src.key_inspector import KeyInspector
+
+
+class ActionStartInterface(ABC):
+
+    @abstractmethod
+    def __init__(self, checker: Checker) -> None:
+        pass
+
+    @abstractmethod
+    def next_key(self, key: str) -> KeyInspector:
+        pass
+
+    @abstractmethod
+    def _check(self, key: str, value: Any) -> None | CheckError:
+        pass
