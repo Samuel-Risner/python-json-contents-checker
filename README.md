@@ -23,7 +23,7 @@ pip install json-contents-checker
 ## Import
 
 ```py
-from json_contents_checker import Checker, CheckTypeFlaskArgs
+from json_contents_checker import Checker, CheckTypeFlaskArgs, CheckTypeJsonParsed
 ```
 
 ## Example code
