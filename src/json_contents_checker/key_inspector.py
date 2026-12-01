@@ -28,7 +28,7 @@ class KeyInspector():
         self._action_start = ActionStartAsInt(self._checker)
         return self._action_start
 
-    def _check(self, check_type: CheckTypesInterface) -> None | CheckError:
+    def _check(self, check_type: CheckTypesInterface, output_dict: dict[str, str | int]) -> None | CheckError:
         value = check_type.get_value(self._key)
 
         if value is None: return {
@@ -36,4 +36,4 @@ class KeyInspector():
             "key": self._key
         }
 
-        return self._action_start._check(self._key, value) # pyright: ignore[reportPrivateUsage]
+        return self._action_start._check(self._key, value, output_dict) # pyright: ignore[reportPrivateUsage]

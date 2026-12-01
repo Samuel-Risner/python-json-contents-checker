@@ -42,7 +42,7 @@ class ActionStartAsStr(ActionStartInterface):
     def finish(self) -> Checker:
         return self._checker
 
-    def _check(self, key: str, value: Any) -> None | CheckError:
+    def _check(self, key: str, value: Any, output_dict: dict[str, str | int]) -> None | CheckError:
         if not isinstance(value, str): return {
             'key': key,
             'error': "str: not of type str"
@@ -50,3 +50,5 @@ class ActionStartAsStr(ActionStartInterface):
 
         for action in self._actions:
             if (res := action.execute(key, value)) is not None: return res
+
+        output_dict[key] = value

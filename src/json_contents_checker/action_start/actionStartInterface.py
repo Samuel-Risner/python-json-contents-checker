@@ -19,5 +19,5 @@ class ActionStartInterface(ABC):
         pass
 
     @abstractmethod
-    def _check(self, key: str, value: Any) -> None | CheckError:
+    def _check(self, key: str, value: Any, output_dict: dict[str, str | int]) -> None | CheckError:
         pass

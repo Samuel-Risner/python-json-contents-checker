@@ -43,7 +43,7 @@ class ActionStartAsInt(ActionStartInterface):
     def finish(self) -> Checker:
         return self._checker
 
-    def _check(self, key: str, value: Any) -> None | CheckError:
+    def _check(self, key: str, value: Any, output_dict: dict[str, str | int]) -> None | CheckError:
         if not isinstance(value, int): return {
             'key': key,
             'error': "int: not of type int"
@@ -51,3 +51,5 @@ class ActionStartAsInt(ActionStartInterface):
 
         for action in self._actions:
             if (res := action.execute(key, value)) is not None: return res
+
+        output_dict[key] = value

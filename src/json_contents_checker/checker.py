@@ -22,8 +22,8 @@ class Checker():
     def _add_key_inspector(self, key_inspector: KeyInspector) -> None:
         self._key_inspectors.append(key_inspector)
 
-    def check(self, check_type: CheckTypesInterface) -> None | CheckError:
+    def check(self, check_type: CheckTypesInterface, output_dict: dict[str, str | int] = dict()) -> None | CheckError:
         for key_inspector in self._key_inspectors:
-            res = key_inspector._check(check_type) # pyright: ignore[reportPrivateUsage]
+            res = key_inspector._check(check_type, output_dict) # pyright: ignore[reportPrivateUsage]
 
             if res is not None: return res
