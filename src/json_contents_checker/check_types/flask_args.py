@@ -9,4 +9,4 @@ class CheckTypeFlaskArgs(CheckTypesInterface):
         self._data = data
 
     def get_value(self, key: str) -> None | Any:
-        self._data.get(key)
+        return self._data.get(key)
