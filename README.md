@@ -29,20 +29,27 @@ from json_contents_checker import Checker, CheckTypeFlaskArgs
 ## Example code
 
 ```py
-checker = Checker() \
-    .inspect_key("username") \
-        .as_str() \
-        .min_len(4) \
-        .max_len(32) \
-    .next_key("email") \
-        .as_str() \
-        .max_len(128) \
-        .min_len(4) \
-    .next_key("password") \
-        .as_str() \
-        .max_len(256) \
-        .min_len(12) \
+checker = (Checker()
+    .inspect_key("username")
+        .as_str()
+        .min_len(4)
+        .max_len(32)
+        .only_chars("abcdefghijklmnopqrstuvwxyz")
+        # the username has to be at least 4 chars long, but not more than 32
+        # and may only consist of the letters a-z
+
+    .next_key("email")
+        .as_str()
+        .max_len(128)
+        .min_len(4)
+
+    .next_key("password")
+        .as_str()
+        .max_len(256)
+        .min_len(12)
+
     .finish()
+)
 
 result = checker.check(CheckTypeFlaskArgs({}))
 
@@ -57,6 +64,59 @@ else:
 If all the checks were successful `None` is returned, otherwise an object with the keys `key` and `error` is returned.
  - `key`: the key where the error occurred
  - `error` short error message
+
+
+# Comprehensive overview
+
+## Overview for `as_str`
+
+function | explanation
+--- | ---
+`min_len` | the minimum length the string may have
+`max_len` | the maximum length the string may have
+`only_chars` | the string may only consist of these chars (`*`)
+`no_chars` | the string may not contain these chars (`**`)
+
+> (`*`) Example usage for `only_chars`
+>
+> ```py
+> checker = (Checker()
+>     .inspect_key("...")
+>         .as_str().
+>         .only_chars("abcdef")
+>         # ...
+> ```
+>
+> The string may only consist of the letters `abcdef`
+>
+> Valid strings: `a`, `adcaf`, `aaabbb`
+>
+> Invalid strings: `j`, `abcx`, `xyz`
+
+> (`**`) Example usage for `no_chars`
+>
+> ```py
+> checker = (Checker()
+>     .inspect_key("...")
+>         .as_str().
+>         .no_chars("xyz")
+>         # ...
+> ```
+>
+> The string may not contain the letters `xyz`
+>
+> Valid strings: `abc`, `def`, `?`, `"-_-!`
+>
+> Invalid strings: `y`, `abcx`, `xyz`
+
+## Overview for `as_int`
+
+function | explanation
+--- | ---
+`greater_equal` | the integer needs to be `>=` than the passed value
+`greater` | the integer needs to be `>` than the passed value
+`lesser_equal` | the integer needs to be `<=` than the passed value
+`lesser` | the integer needs to be `<` than the passed value
 
 # Versions
 

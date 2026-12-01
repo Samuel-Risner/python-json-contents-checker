@@ -176,20 +176,27 @@ if __name__ == "__main__":
 
 
 
-# checker = Checker() \
-#     .inspect_key("username") \
-#         .as_str() \
-#         .min_len(4) \
-#         .max_len(32) \
-#     .next_key("email") \
-#         .as_str() \
-#         .max_len(128) \
-#         .min_len(4) \
-#     .next_key("password") \
-#         .as_str() \
-#         .max_len(256) \
-#         .min_len(12) \
+# checker = (Checker()
+#     .inspect_key("username")
+#         .as_str()
+#         .min_len(4)
+#         .max_len(32)
+#         .only_chars("abcdefghijklmnopqrstuvwxyz")
+#         # the username has to be at least 4 chars long, but not more than 32
+#         # and may only consist of the letters a-z
+
+#     .next_key("email")
+#         .as_str()
+#         .max_len(128)
+#         .min_len(4)
+
+#     .next_key("password")
+#         .as_str()
+#         .max_len(256)
+#         .min_len(12)
+
 #     .finish()
+# )
 
 # result = checker.check(CheckTypeFlaskArgs({"username": "foo"}))
 
