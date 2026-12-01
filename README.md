@@ -203,6 +203,11 @@ function | explanation
 
 All the versions starting with `0.0.` are test versions
 
+# Links
+
+[GitHub](https://github.com/Samuel-Risner/python-json-contents-checker)
+
+[PyPI](https://pypi.org/project/json-contents-checker/)
 # License
 
 This project is licensed under the AGPL-3.0 license.
