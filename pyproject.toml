@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "json-contents-checker"
-version = "0.0.1"
+version = "0.0.2"
 authors = [
   { name="Samuel Risner" },
 ]
@@ -23,10 +23,10 @@ Homepage = "https://github.com/Samuel-Risner/python-json-contents-checker"
 Issues = "https://github.com/Samuel-Risner/python-json-contents-checker/issues"
 
 [tool.setuptools]
-package-dir = {"" = "src"}
+package-dir = {"" = "src/json_contents_checker"}
 
 [tool.setuptools.package.find]
-where = ["src"]
+where = ["src/json_contents_checker"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src"]
+packages = ["src/json_contents_checker"]
