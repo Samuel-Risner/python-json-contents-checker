@@ -13,7 +13,7 @@ class ActionStrMaxLen(ActionStrInterface):
         self._max_len = max_len
 
     def execute(self, key: str, value: str) -> None | CheckError:
-        if len(value) < self._max_len: return {
+        if len(value) > self._max_len: return {
             'key': key,
             'error': "str: max_len"
         }
