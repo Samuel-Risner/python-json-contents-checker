@@ -13,7 +13,10 @@ class ActionIntGreaterEqual(ActionIntInterface):
         self._ge = ge
 
     def execute(self, key: str, value: int) -> None | CheckError:
-        if value < self._ge: return {
+        if value >= self._ge: return None
+
+        
+        return {
             'key': key,
             'error': "int: greater equal"
         }

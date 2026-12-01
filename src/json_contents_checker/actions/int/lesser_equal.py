@@ -13,7 +13,9 @@ class ActionIntLesserEqual(ActionIntInterface):
         self._le = le
 
     def execute(self, key: str, value: int) -> None | CheckError:
-        if value > self._le: return {
+        if value <= self._le: return None
+
+        return {
             'key': key,
             'error': "int: lesser equal"
         }

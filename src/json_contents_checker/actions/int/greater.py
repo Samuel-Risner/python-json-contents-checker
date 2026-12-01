@@ -13,7 +13,9 @@ class ActionIntGreater(ActionIntInterface):
         self._g = g
 
     def execute(self, key: str, value: int) -> None | CheckError:
-        if value <= self._g: return {
+        if value > self._g: return None
+
+        return {
             'key': key,
             'error': "int: greater"
         }
