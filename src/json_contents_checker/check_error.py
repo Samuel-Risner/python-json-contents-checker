@@ -1,5 +1,6 @@
 from typing import Literal, TypeAlias, TypedDict
 
+
 T_error_msg: TypeAlias = \
     Literal["missing value"] | \
     Literal["no check set"] | \

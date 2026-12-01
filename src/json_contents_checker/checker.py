@@ -1,11 +1,11 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
 
-from src.key_inspector import KeyInspector
+from .key_inspector import KeyInspector
 
 if TYPE_CHECKING:
-    from src.check_error import CheckError
-    from src.check_types.flask_args import CheckTypesInterface
+    from .check_error import CheckError
+    from .check_types.flask_args import CheckTypesInterface
 
 
 class Checker():
@@ -27,11 +27,3 @@ class Checker():
             res = key_inspector._check(check_type) # pyright: ignore[reportPrivateUsage]
 
             if res is not None: return res
-
-# x = Checker() \
-#     .inspect_key("test") \
-#         .as_str() \
-#             .min_len(5) \
-#     .finish()
-
-# y = x.check(CheckTypeFlaskArgs({}))

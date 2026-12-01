@@ -3,9 +3,9 @@ from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from src.check_error import CheckError
-    from src.checker import Checker
-    from src.key_inspector import KeyInspector
+    from ..check_error import CheckError
+    from ..checker import Checker
+    from ..key_inspector import KeyInspector
 
 
 class ActionStartInterface(ABC):

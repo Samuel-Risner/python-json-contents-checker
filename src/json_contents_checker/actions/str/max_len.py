@@ -1,10 +1,10 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
 
-from src.actions.str.action_str_interface import ActionStrInterface
+from .action_str_interface import ActionStrInterface
 
 if TYPE_CHECKING:
-    from src.check_error import CheckError
+    from ...check_error import CheckError
 
 
 class ActionStrMaxLen(ActionStrInterface):

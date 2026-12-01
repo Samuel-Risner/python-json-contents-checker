@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from src.check_error import CheckError
+    from ...check_error import CheckError
 
 
 class ActionStrInterface(ABC):

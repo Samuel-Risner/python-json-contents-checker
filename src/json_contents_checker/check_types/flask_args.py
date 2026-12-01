@@ -1,6 +1,6 @@
 from typing import Any
 
-from src.check_types.check_types_interface import CheckTypesInterface
+from .check_types_interface import CheckTypesInterface
 
 
 class CheckTypeFlaskArgs(CheckTypesInterface):

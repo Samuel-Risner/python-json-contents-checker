@@ -1,11 +1,14 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
 
-from src.action_start.dud import ActionStartDud
-from src.action_start.as_str import ActionStartAsStr, ActionStartInterface
+from .action_start.as_str import ActionStartAsStr
+from .action_start.dud import ActionStartDud
 
 if TYPE_CHECKING:
-    from src.checker import CheckError, CheckTypesInterface, Checker
+    from .checker import Checker
+    from .action_start.actionStartInterface import ActionStartInterface
+    from .check_types.check_types_interface import CheckTypesInterface
+    from .check_error import CheckError
 
 
 class KeyInspector():

@@ -1,14 +1,15 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
-from src.action_start.actionStartInterface import ActionStartInterface
-from src.actions.str.min_len import ActionStrInterface, ActionStrMinLen
-from src.actions.str.max_len import ActionStrMaxLen
+from .actionStartInterface import ActionStartInterface
+from ..actions.str.min_len import ActionStrMinLen
+from ..actions.str.max_len import ActionStrMaxLen
 
 if TYPE_CHECKING:
-    from src.check_error import CheckError
-    from src.checker import Checker
-    from src.key_inspector import KeyInspector
+    from ..check_error import CheckError
+    from ..checker import Checker
+    from ..key_inspector import KeyInspector
+    from ..actions.str.min_len import ActionStrInterface
 
 
 class ActionStartAsStr(ActionStartInterface):

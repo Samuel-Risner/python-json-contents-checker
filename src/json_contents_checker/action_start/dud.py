@@ -1,12 +1,12 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
-from src.action_start.actionStartInterface import ActionStartInterface
+from .actionStartInterface import ActionStartInterface
 
 if TYPE_CHECKING:
-    from src.check_error import CheckError
-    from src.checker import Checker
-    from src.key_inspector import KeyInspector
+    from check_error import CheckError
+    from checker import Checker
+    from key_inspector import KeyInspector
 
 
 class ActionStartDud(ActionStartInterface):
