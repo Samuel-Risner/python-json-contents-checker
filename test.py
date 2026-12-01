@@ -203,4 +203,5 @@ if __name__ == "__main__":
 # if result is None:
 #     print("all args OK")
 # else:
-#     print(f"Error:\n\tKey: {result['key']}\n\tMsg: {result['error']}")
+#     print("Error:")
+#     print(result)

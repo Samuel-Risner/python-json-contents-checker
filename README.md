@@ -26,9 +26,94 @@ pip install json-contents-checker
 from json_contents_checker import Checker, CheckTypeFlaskArgs, CheckTypeJsonParsed
 ```
 
+## How to use
+
+### Create the checker
+
+Start by creating an instance of `Checker`, here all the rules are defined.
+
+The checking (and data passing) will be done at a later point, meaning that the same `Checker` instance and rules can be reused in different places without having to define them multiple times.
+
+Example code:
+
+```py
+from json_contents_checker import Checker
+
+
+checker = (Checker()
+    .inspect_key("username")
+        .as_str()
+        .min_len(4)
+        .max_len(32)
+    .finish()
+)
+```
+
+### Run checks
+
+After creating the `Checker` instance, creating the rules and calling `finished` the actual data checks can be done.
+
+Do so by wrapping the received data in a `CheckType...` class
+
+class | usage
+--- | ---
+`CheckTypeFlaskArgs` | with Flask request arguments (e.g. posted form data)
+`CheckTypeJsonParsed` | with parsed json data (no prior disinfection or checks need to be done, the data simply needs to be parsed beforehand)
+
+Optionally supply a dictionary that will receive the checked/disinfected data.
+
+Example code:
+
+```py
+from json_contents_checker import Checker, CheckTypeJsonParsed
+
+
+checker = Checker() #...
+
+data = {"key": "value"}
+disinfected_data = dict() # optional
+
+result = checker.check(
+    CheckTypeJsonParsed(data),
+    disinfected_data
+)
+
+# or:
+
+result = checker.check(
+    CheckTypeJsonParsed(data)
+)
+```
+
+### Result
+
+If all the checks were successful `None` is returned, otherwise an object with the keys `key` and `error` is returned.
+ - `key`: the key where the error occurred
+ - `error` short error message
+
+```py
+checker = ...
+result = checker.check(...)
+
+if result is None:
+    print("all args OK")
+else:
+    print("Error:")
+    print(result)
+
+    # Error:
+    # {
+    #     'key': 'key_where_error_occurred',
+    #     'error': 'short error message'
+    # }
+```
+
 ## Example code
 
 ```py
+from json_contents_checker import Checker, CheckTypeFlaskArgs
+
+
 checker = (Checker()
     .inspect_key("username")
         .as_str()
@@ -56,15 +141,9 @@ result = checker.check(CheckTypeFlaskArgs({}))
 if result is None:
     print("all args OK")
 else:
-    print(f"Error:\n\tKey: {result['key']}\n\tMsg: {result['error']}")
+    print("Error:")
+    print(result)
 ```
-
-## Result
-
-If all the checks were successful `None` is returned, otherwise an object with the keys `key` and `error` is returned.
- - `key`: the key where the error occurred
- - `error` short error message
-
 
 # Comprehensive overview
 
