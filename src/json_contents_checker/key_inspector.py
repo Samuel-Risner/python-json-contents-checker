@@ -2,6 +2,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from .action_start.as_str import ActionStartAsStr
+from .action_start.as_int import ActionStartAsInt
 from .action_start.dud import ActionStartDud
 
 if TYPE_CHECKING:
@@ -21,6 +22,10 @@ class KeyInspector():
 
     def as_str(self) -> ActionStartAsStr:
         self._action_start = ActionStartAsStr(self._checker)
+        return self._action_start
+
+    def as_int(self) -> ActionStartAsInt:
+        self._action_start = ActionStartAsInt(self._checker)
         return self._action_start
 
     def _check(self, check_type: CheckTypesInterface) -> None | CheckError:
