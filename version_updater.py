@@ -1,5 +1,5 @@
-CUR_VERSION = "0.0.2"
-NEXT_VERSION = "0.0.3"
+CUR_VERSION = "1.0.0"
+NEXT_VERSION = "1.0.1"
 
 def update_version_py_version_updater():
     with open("version_updater.py", "r") as d:

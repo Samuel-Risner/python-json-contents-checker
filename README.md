@@ -203,6 +203,10 @@ function | explanation
 
 All the versions starting with `0.0.` are test versions
 
+## `1.0.0`
+
+Basic implementation
+
 # Links
 
 [GitHub](https://github.com/Samuel-Risner/python-json-contents-checker)
