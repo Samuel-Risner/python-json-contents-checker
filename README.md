@@ -235,6 +235,14 @@ function | explanation
 `lesser_equal` | the integer needs to be `<=` than the passed value
 `lesser` | the integer needs to be `<` than the passed value
 
+## Overview for `as_email`
+
+No sub tests are defined.
+
+The email checking is done via the `email-validator` package. (See [Credits](#credits) for more info)
+
+The error message `err_msg` will be used if the value is not a string. If the email check fails a human readable error message by `email-validator` will be returned, unless `err_msg_override` is set, in which case that error message will be returned.
+
 # Versions
 
 ## `0.0.X`
@@ -254,6 +262,10 @@ Basic implementation
 [GitHub](https://github.com/Samuel-Risner/python-json-contents-checker)
 
 [PyPI](https://pypi.org/project/json-contents-checker/)
+
+# Credits
+
+The email checking functionality uses the module `email-validator` by Joshua Tauberer and is licensed under the Unlicense. Check out the project on the [PyPI website](https://pypi.org/project/email-validator/).
 
 # License
 

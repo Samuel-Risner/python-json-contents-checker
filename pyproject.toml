@@ -20,6 +20,9 @@ classifiers = [
 ]
 license = "AGPL-3.0"
 license-files = ["LICENSE"]
+dependencies = [
+    "email-validator==2.4.0"
+]
 keywords = ["disinfection", "user-input"]
 
 [project.urls]
