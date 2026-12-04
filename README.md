@@ -23,7 +23,7 @@ pip install json-contents-checker
 ## Import
 
 ```py
-from json_contents_checker import Checker, CheckTypeFlaskArgs, CheckTypeJsonParsed
+from json_contents_checker import Checker
 ```
 
 ## How to use
@@ -53,19 +53,19 @@ checker = (Checker()
 
 After creating the `Checker` instance, creating the rules and calling `finished` the actual data checks can be done.
 
-Do so by wrapping the received data in a `CheckType...` class.
+There a different check functions, depending on the supplied data:
 
-class | usage
+check function | usage
 --- | ---
-`CheckTypeFlaskArgs` | with Flask request arguments (e.g. posted form data)
-`CheckTypeJsonParsed` | with parsed json data (no prior disinfection or checks need to be done, the data simply needs to be parsed beforehand)
+`check_flask_args` | with Flask request arguments (e.g. posted form data)
+`check_json_parsed` | with parsed json data (no prior disinfection or checks need to be done, the data simply needs to be parsed beforehand)
 
 Optionally supply a dictionary that will receive the checked/disinfected data.
 
 Example code:
 
 ```py
-from json_contents_checker import Checker, CheckTypeJsonParsed
+from json_contents_checker import Checker
 
 
 checker = Checker() #...
@@ -73,16 +73,14 @@ checker = Checker() #...
 data = {"key": "value"}
 disinfected_data = dict() # optional
 
-result = checker.check(
-    CheckTypeJsonParsed(data),
+result = checker.check_json_parsed(
+    data,
     disinfected_data
 )
 
 # or:
 
-result = checker.check(
-    CheckTypeJsonParsed(data)
-)
+result = checker.check_json_parsed(data)
 ```
 
 ### Result
@@ -93,7 +91,7 @@ If all the checks were successful `None` is returned, otherwise an object with t
 
 ```py
 checker = ...
-result = checker.check(...)
+result = checker.check_...(...)
 
 if result is None:
     print("all args OK")
@@ -149,7 +147,7 @@ checker = (Checker()
 ## Example code
 
 ```py
-from json_contents_checker import Checker, CheckTypeFlaskArgs
+from json_contents_checker import Checker
 
 
 checker = (Checker()
@@ -174,7 +172,7 @@ checker = (Checker()
     .finish()
 )
 
-result = checker.check(CheckTypeFlaskArgs({}))
+result = checker.check_flask_args({})
 
 if result is None:
     print("all args OK")
@@ -256,6 +254,8 @@ Basic implementation
 ## `1.0.1`
 
  - added custom error messages
+ - added email check
+ - moved `CheckTypeFlaskArgs`and `CheckTypeJsonArgs` into `check_...` functions
 
 # Links
 

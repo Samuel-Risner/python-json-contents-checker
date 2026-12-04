@@ -1,6 +1,6 @@
 from typing import Any
 
-from src.json_contents_checker import CheckError, Checker, CheckTypeFlaskArgs, CheckTypeJsonParsed
+from src.json_contents_checker import CheckError, Checker
 
 
 def _output_test_res(name: str, res: None | CheckError, data: Any, expected_none: bool) -> int:
@@ -26,8 +26,8 @@ def check_missing_value() -> tuple[int, int]:
 
     data: dict[str, str] = {"a": "something"}
 
-    res0 = Checker().inspect_key("b").as_str().finish().check(CheckTypeFlaskArgs(data))
-    res1 = Checker().inspect_key("a").as_str().finish().check(CheckTypeFlaskArgs(data))
+    res0 = Checker().inspect_key("b").as_str().finish().check_flask_args(data)
+    res1 = Checker().inspect_key("a").as_str().finish().check_flask_args(data)
 
     successful_tests += _output_test_res("missing value - 0", res0, data, False)
     successful_tests += _output_test_res("missing value - 1", res1, data, True)
@@ -41,11 +41,11 @@ def check_str_len() -> tuple[int, int]:
 
     data: dict[str, str] = {"a": "something"}
 
-    res0 = Checker().inspect_key("a").as_str().min_len(4).finish().check(CheckTypeFlaskArgs(data))
-    res1 = Checker().inspect_key("a").as_str().min_len(40).finish().check(CheckTypeFlaskArgs(data))
+    res0 = Checker().inspect_key("a").as_str().min_len(4).finish().check_flask_args(data)
+    res1 = Checker().inspect_key("a").as_str().min_len(40).finish().check_flask_args(data)
 
-    res2 = Checker().inspect_key("a").as_str().max_len(4).finish().check(CheckTypeFlaskArgs(data))
-    res3 = Checker().inspect_key("a").as_str().max_len(40).finish().check(CheckTypeFlaskArgs(data))
+    res2 = Checker().inspect_key("a").as_str().max_len(4).finish().check_flask_args(data)
+    res3 = Checker().inspect_key("a").as_str().max_len(40).finish().check_flask_args(data)
 
     successful_tests += _output_test_res("str len - 0", res0, data, True)
     successful_tests += _output_test_res("str len - 1", res1, data, False)
@@ -59,9 +59,9 @@ def check_str_only_chars() -> tuple[int, int]:
 
     data: dict[str, str] = {"a": "something"}
 
-    res0 = Checker().inspect_key("a").as_str().only_chars("something").finish().check(CheckTypeFlaskArgs(data))
-    res1 = Checker().inspect_key("a").as_str().only_chars("z").finish().check(CheckTypeFlaskArgs(data))
-    res2 = Checker().inspect_key("a").as_str().only_chars("s").finish().check(CheckTypeFlaskArgs(data))
+    res0 = Checker().inspect_key("a").as_str().only_chars("something").finish().check_flask_args(data)
+    res1 = Checker().inspect_key("a").as_str().only_chars("z").finish().check_flask_args(data)
+    res2 = Checker().inspect_key("a").as_str().only_chars("s").finish().check_flask_args(data)
 
     successful_tests += _output_test_res("str only chars - 0", res0, data, True)
     successful_tests += _output_test_res("str only chars - 1", res1, data, False)
@@ -74,10 +74,10 @@ def check_str_no_chars() -> tuple[int, int]:
 
     data: dict[str, str] = {"a": "something"}
 
-    res0 = Checker().inspect_key("a").as_str().no_chars("something").finish().check(CheckTypeFlaskArgs(data))
-    res1 = Checker().inspect_key("a").as_str().no_chars("z").finish().check(CheckTypeFlaskArgs(data))
-    res2 = Checker().inspect_key("a").as_str().no_chars("s").finish().check(CheckTypeFlaskArgs(data))
-    res3 = Checker().inspect_key("a").as_str().no_chars("abcs").finish().check(CheckTypeFlaskArgs(data))
+    res0 = Checker().inspect_key("a").as_str().no_chars("something").finish().check_flask_args(data)
+    res1 = Checker().inspect_key("a").as_str().no_chars("z").finish().check_flask_args(data)
+    res2 = Checker().inspect_key("a").as_str().no_chars("s").finish().check_flask_args(data)
+    res3 = Checker().inspect_key("a").as_str().no_chars("abcs").finish().check_flask_args(data)
 
     successful_tests += _output_test_res("str no chars - 0", res0, data, False)
     successful_tests += _output_test_res("str no chars - 1", res1, data, True)
@@ -93,9 +93,9 @@ def check_int_greater_equal() -> tuple[int, int]:
 
     data: dict[str, int] = {"a": 10}
 
-    res0 = Checker().inspect_key("a").as_int().greater_equal(10).finish().check(CheckTypeJsonParsed(data))
-    res1 = Checker().inspect_key("a").as_int().greater_equal(11).finish().check(CheckTypeJsonParsed(data))
-    res2 = Checker().inspect_key("a").as_int().greater_equal(9).finish().check(CheckTypeJsonParsed(data))
+    res0 = Checker().inspect_key("a").as_int().greater_equal(10).finish().check_json_parsed(data)
+    res1 = Checker().inspect_key("a").as_int().greater_equal(11).finish().check_json_parsed(data)
+    res2 = Checker().inspect_key("a").as_int().greater_equal(9).finish().check_json_parsed(data)
 
     successful_tests += _output_test_res("int greater equal - 0", res0, data, True)
     successful_tests += _output_test_res("int greater equal - 1", res1, data, False)
@@ -108,9 +108,9 @@ def check_int_greater() -> tuple[int, int]:
 
     data: dict[str, int] = {"a": 10}
 
-    res0 = Checker().inspect_key("a").as_int().greater(10).finish().check(CheckTypeJsonParsed(data))
-    res1 = Checker().inspect_key("a").as_int().greater(11).finish().check(CheckTypeJsonParsed(data))
-    res2 = Checker().inspect_key("a").as_int().greater(9).finish().check(CheckTypeJsonParsed(data))
+    res0 = Checker().inspect_key("a").as_int().greater(10).finish().check_json_parsed(data)
+    res1 = Checker().inspect_key("a").as_int().greater(11).finish().check_json_parsed(data)
+    res2 = Checker().inspect_key("a").as_int().greater(9).finish().check_json_parsed(data)
 
     successful_tests += _output_test_res("int greater - 0", res0, data, False)
     successful_tests += _output_test_res("int greater - 1", res1, data, False)
@@ -123,9 +123,9 @@ def check_int_lesser_equal() -> tuple[int, int]:
 
     data: dict[str, int] = {"a": 10}
 
-    res0 = Checker().inspect_key("a").as_int().lesser_equal(10).finish().check(CheckTypeJsonParsed(data))
-    res1 = Checker().inspect_key("a").as_int().lesser_equal(11).finish().check(CheckTypeJsonParsed(data))
-    res2 = Checker().inspect_key("a").as_int().lesser_equal(9).finish().check(CheckTypeJsonParsed(data))
+    res0 = Checker().inspect_key("a").as_int().lesser_equal(10).finish().check_json_parsed(data)
+    res1 = Checker().inspect_key("a").as_int().lesser_equal(11).finish().check_json_parsed(data)
+    res2 = Checker().inspect_key("a").as_int().lesser_equal(9).finish().check_json_parsed(data)
 
     successful_tests += _output_test_res("int lesser equal - 0", res0, data, True)
     successful_tests += _output_test_res("int lesser equal - 1", res1, data, True)
@@ -138,9 +138,9 @@ def check_int_lesser() -> tuple[int, int]:
 
     data: dict[str, int] = {"a": 10}
 
-    res0 = Checker().inspect_key("a").as_int().lesser(10).finish().check(CheckTypeJsonParsed(data))
-    res1 = Checker().inspect_key("a").as_int().lesser(11).finish().check(CheckTypeJsonParsed(data))
-    res2 = Checker().inspect_key("a").as_int().lesser(9).finish().check(CheckTypeJsonParsed(data))
+    res0 = Checker().inspect_key("a").as_int().lesser(10).finish().check_json_parsed(data)
+    res1 = Checker().inspect_key("a").as_int().lesser(11).finish().check_json_parsed(data)
+    res2 = Checker().inspect_key("a").as_int().lesser(9).finish().check_json_parsed(data)
 
     successful_tests += _output_test_res("int lesser - 0", res0, data, False)
     successful_tests += _output_test_res("int lesser - 1", res1, data, True)
@@ -179,36 +179,36 @@ if __name__ == "__main__":
 def inspect_email():
     data: dict[str, str] = {"email": "test_foo@test.com"}
 
-    print(Checker().inspect_key("email").as_email().finish().check(CheckTypeFlaskArgs(data)))
+    print(Checker().inspect_key("email").as_email().finish().check_flask_args(data))
 
 
 
-# checker = (Checker()
-#     .inspect_key("username", "Username was not supplied")
-#         .as_str("Username is not a string")
-#         .min_len(4, "Username is too short (min len: {constraint})")
-#         .max_len(32, "Username is to long")
-#         .only_chars("abcdefghijklmnopqrstuvwxyz", "Username contains invalid characters")
-#         # the username has to be at least 4 chars long, but not more than 32
-#         # and may only consist of the letters a-z
+checker = (Checker()
+    .inspect_key("username", "Username was not supplied")
+        .as_str("Username is not a string")
+        .min_len(4, "Username is too short (min len: {constraint})")
+        .max_len(32, "Username is to long")
+        .only_chars("abcdefghijklmnopqrstuvwxyz", "Username contains invalid characters")
+        # the username has to be at least 4 chars long, but not more than 32
+        # and may only consist of the letters a-z
 
-#     .next_key("email")
-#         .as_str()
-#         .max_len(128)
-#         .min_len(4)
+    .next_key("email")
+        .as_str()
+        .max_len(128)
+        .min_len(4)
 
-#     .next_key("password")
-#         .as_str()
-#         .max_len(256)
-#         .min_len(12)
+    .next_key("password")
+        .as_str()
+        .max_len(256)
+        .min_len(12)
 
-#     .finish()
-# )
+    .finish()
+)
 
-# result = checker.check(CheckTypeFlaskArgs({"username": "foo"}))
+result = checker.check_flask_args({"username": "foo"})
 
-# if result is None:
-#     print("all args OK")
-# else:
-#     print("Error:")
-#     print(result)
+if result is None:
+    print("all args OK")
+else:
+    print("Error:")
+    print(result)
