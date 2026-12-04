@@ -256,6 +256,7 @@ Basic implementation
  - added custom error messages
  - added email check
  - moved `CheckTypeFlaskArgs`and `CheckTypeJsonArgs` into `check_...` functions
+ - added chained checks
 
 # Links
 

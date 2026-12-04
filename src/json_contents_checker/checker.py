@@ -24,14 +24,14 @@ class Checker():
     def _add_key_inspector(self, key_inspector: KeyInspector) -> None:
         self._key_inspectors.append(key_inspector)
 
-    def _check(self, check_type: CheckTypesInterface, output_dict: dict[str, str | int]) -> None | CheckError:
+    def check(self, check_type: CheckTypesInterface, output_dict: dict[str, str | int] = dict()) -> None | CheckError:
         for key_inspector in self._key_inspectors:
             res = key_inspector._check(check_type, output_dict) # pyright: ignore[reportPrivateUsage]
 
             if res is not None: return res
 
     def check_flask_args(self, data: dict[str, str], output_dict: dict[str, str | int] = dict()) -> None | CheckError:
-        return self._check(CheckTypeFlaskArgs(data), output_dict)
+        return self.check(CheckTypeFlaskArgs(data), output_dict)
 
     def check_json_parsed(self, data: dict[str, str | int] | dict[str, str] | dict[str, int], output_dict: dict[str, str | int] = dict()) -> None | CheckError:
-        return self._check(CheckTypeJsonParsed(data), output_dict)
+        return self.check(CheckTypeJsonParsed(data), output_dict)
