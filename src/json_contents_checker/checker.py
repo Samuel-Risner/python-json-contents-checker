@@ -31,7 +31,7 @@ class Checker():
             if res is not None: return res
 
     def check_flask_args(self, data: dict[str, str], output_dict: dict[str, str | int] = dict()) -> None | CheckError:
-        self._check(CheckTypeFlaskArgs(data), output_dict)
+        return self._check(CheckTypeFlaskArgs(data), output_dict)
 
     def check_json_parsed(self, data: dict[str, str | int] | dict[str, str] | dict[str, int], output_dict: dict[str, str | int] = dict()) -> None | CheckError:
-        self._check(CheckTypeJsonParsed(data), output_dict)
+        return self._check(CheckTypeJsonParsed(data), output_dict)
