@@ -144,6 +144,47 @@ checker = (Checker()
 )
 ```
 
+### Chaining checks
+
+Chaining sets allows single checks to be created (e.g. for password, username etc.) and then having them combined for larger actions.
+
+This prevents checks for specific keys from being implemented multiple times.
+
+Example code:
+
+```py
+from json_contents_checker import Checker, CheckerChain
+
+
+check_username = (Checker()
+    .inspect_key("username")
+        .as_str()
+        .min_len(4)
+        .max_len(16)
+    .finish()
+)
+
+check_password = (Checker()
+    .inspect_key("password")
+        .as_str()
+        .min_len(12)
+        .max_len(128)
+    .finish()
+)
+
+check_email = (Checker()
+    .inspect_key("email")
+        .as_email()
+    .finish()
+)
+
+chain = CheckerChain([check_username, check_password, check_email])
+
+data = { ... }
+
+res = chain.check_all_flask_args(data)
+```
+
 ## Example code
 
 ```py

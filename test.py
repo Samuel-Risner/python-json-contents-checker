@@ -1,6 +1,6 @@
 from typing import Any
 
-from src.json_contents_checker import CheckError, Checker
+from src.json_contents_checker import CheckError, Checker # , CheckerChain
 
 
 def _output_test_res(name: str, res: None | CheckError, data: Any, expected_none: bool) -> int:
@@ -183,32 +183,66 @@ def inspect_email():
 
 
 
-checker = (Checker()
-    .inspect_key("username", "Username was not supplied")
-        .as_str("Username is not a string")
-        .min_len(4, "Username is too short (min len: {constraint})")
-        .max_len(32, "Username is to long")
-        .only_chars("abcdefghijklmnopqrstuvwxyz", "Username contains invalid characters")
-        # the username has to be at least 4 chars long, but not more than 32
-        # and may only consist of the letters a-z
+# checker = (Checker()
+#     .inspect_key("username", "Username was not supplied")
+#         .as_str("Username is not a string")
+#         .min_len(4, "Username is too short (min len: {constraint})")
+#         .max_len(32, "Username is to long")
+#         .only_chars("abcdefghijklmnopqrstuvwxyz", "Username contains invalid characters")
+#         # the username has to be at least 4 chars long, but not more than 32
+#         # and may only consist of the letters a-z
 
-    .next_key("email")
-        .as_str()
-        .max_len(128)
-        .min_len(4)
+#     .next_key("email")
+#         .as_str()
+#         .max_len(128)
+#         .min_len(4)
 
-    .next_key("password")
-        .as_str()
-        .max_len(256)
-        .min_len(12)
+#     .next_key("password")
+#         .as_str()
+#         .max_len(256)
+#         .min_len(12)
 
-    .finish()
-)
+#     .finish()
+# )
 
-result = checker.check_flask_args({"username": "foo"})
+# result = checker.check_flask_args({"username": "foo"})
 
-if result is None:
-    print("all args OK")
-else:
-    print("Error:")
-    print(result)
+# if result is None:
+#     print("all args OK")
+# else:
+#     print("Error:")
+#     print(result)
+
+
+
+# check_username = (Checker()
+#     .inspect_key("username")
+#         .as_str()
+#         .min_len(4)
+#         .max_len(16)
+#     .finish()
+# )
+
+# check_password = (Checker()
+#     .inspect_key("password")
+#         .as_str()
+#         .min_len(12)
+#         .max_len(128)
+#     .finish()
+# )
+
+# check_email = (Checker()
+#     .inspect_key("email")
+#         .as_email()
+#     .finish()
+# )
+
+# chain = CheckerChain([check_username, check_password, check_email])
+
+# data = {
+#     "username": "x",
+#     "password": "123"
+# }
+# res = chain.check_all_flask_args(data)
+
+# print(res)
