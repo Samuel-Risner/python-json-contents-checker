@@ -8,6 +8,9 @@ version = "1.0.0"
 authors = [
   { name="Samuel Risner" },
 ]
+maintainers = [
+  {name = "Samuel Risner"}
+]
 description = "Python library that makes checking user arguments easy"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -17,6 +20,7 @@ classifiers = [
 ]
 license = "AGPL-3.0"
 license-files = ["LICENSE"]
+keywords = ["disinfection", "user-input"]
 
 [project.urls]
 Homepage = "https://github.com/Samuel-Risner/python-json-contents-checker"
