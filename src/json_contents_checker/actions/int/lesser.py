@@ -9,13 +9,14 @@ if TYPE_CHECKING:
 
 class ActionIntLesser(ActionIntInterface):
 
-    def __init__(self, l: int) -> None:
+    def __init__(self, l: int, err_msg: None|str) -> None:
         self._l = l
+        self._err_msg = err_msg
 
     def execute(self, key: str, value: int) -> None | CheckError:
         if value < self._l: return None
         
         return {
             'key': key,
-            'error': "int: lesser"
+            'error': None if self._err_msg is None else self._err_msg.format(constraint=self._l)
         }

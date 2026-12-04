@@ -9,11 +9,12 @@ if TYPE_CHECKING:
 
 class ActionStrMaxLen(ActionStrInterface):
 
-    def __init__(self, max_len: int) -> None:
+    def __init__(self, max_len: int, err_msg: None|str) -> None:
         self._max_len = max_len
+        self._err_msg = err_msg
 
     def execute(self, key: str, value: str) -> None | CheckError:
         if len(value) > self._max_len: return {
             'key': key,
-            'error': "str: max len"
+            'error': None if self._err_msg is None else self._err_msg.format(constraint=self._max_len)
         }

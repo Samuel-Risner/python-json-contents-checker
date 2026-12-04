@@ -14,26 +14,27 @@ if TYPE_CHECKING:
 
 class KeyInspector():
 
-    def __init__(self, key: str, checker: Checker) -> None:
+    def __init__(self, key: str, checker: Checker, err_msg: None|str) -> None:
         self._key = key
         self._checker = checker
         checker._add_key_inspector(self) # pyright: ignore[reportPrivateUsage]
         self._action_start: ActionStartInterface = ActionStartDud(checker)
+        self._err_msg = err_msg
 
-    def as_str(self) -> ActionStartAsStr:
-        self._action_start = ActionStartAsStr(self._checker)
+    def as_str(self, err_msg: None|str=None) -> ActionStartAsStr:
+        self._action_start = ActionStartAsStr(self._checker, err_msg)
         return self._action_start
 
-    def as_int(self) -> ActionStartAsInt:
-        self._action_start = ActionStartAsInt(self._checker)
+    def as_int(self, err_msg: None|str=None) -> ActionStartAsInt:
+        self._action_start = ActionStartAsInt(self._checker, err_msg)
         return self._action_start
 
     def _check(self, check_type: CheckTypesInterface, output_dict: dict[str, str | int]) -> None | CheckError:
         value = check_type.get_value(self._key)
 
         if value is None: return {
-            'error': "missing value",
-            "key": self._key
+            "key": self._key,
+            'error': self._err_msg
         }
 
         return self._action_start._check(self._key, value, output_dict) # pyright: ignore[reportPrivateUsage]

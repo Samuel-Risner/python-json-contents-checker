@@ -13,11 +13,11 @@ class Checker():
     def __init__(self) -> None:
         self._key_inspectors: list[KeyInspector] = []
 
-    def inspect_key(self, key: str) -> KeyInspector:
-        return KeyInspector(key, self)
+    def inspect_key(self, key: str, err_msg: None|str=None) -> KeyInspector:
+        return KeyInspector(key, self, err_msg)
 
-    def _next_key(self, key: str) -> KeyInspector:
-        return KeyInspector(key, self)
+    def _next_key(self, key: str, err_msg: None|str) -> KeyInspector:
+        return KeyInspector(key, self, err_msg)
 
     def _add_key_inspector(self, key_inspector: KeyInspector) -> None:
         self._key_inspectors.append(key_inspector)

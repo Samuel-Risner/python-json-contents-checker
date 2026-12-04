@@ -17,28 +17,29 @@ if TYPE_CHECKING:
 
 class ActionStartAsInt(ActionStartInterface):
 
-    def __init__(self, checker: Checker) -> None:
+    def __init__(self, checker: Checker, err_msg: None|str) -> None:
         self._actions: list[ActionIntInterface] = []
         self._checker = checker
+        self._err_msg = err_msg
 
-    def greater_equal(self, ge: int):
-        self._actions.append(ActionIntGreaterEqual(ge))
+    def greater_equal(self, ge: int, err_msg: None|str=None):
+        self._actions.append(ActionIntGreaterEqual(ge, err_msg))
         return self
 
-    def greater(self, g: int):
-        self._actions.append(ActionIntGreater(g))
+    def greater(self, g: int, err_msg: None|str=None):
+        self._actions.append(ActionIntGreater(g, err_msg))
         return self
 
-    def lesser_equal(self, le: int):
-        self._actions.append(ActionIntLesserEqual(le))
+    def lesser_equal(self, le: int, err_msg: None|str=None):
+        self._actions.append(ActionIntLesserEqual(le, err_msg))
         return self
 
-    def lesser(self, l: int):
-            self._actions.append(ActionIntLesser(l))
+    def lesser(self, l: int, err_msg: None|str=None):
+            self._actions.append(ActionIntLesser(l, err_msg))
             return self
 
-    def next_key(self, key: str) -> KeyInspector:
-        return self._checker._next_key(key) # pyright: ignore[reportPrivateUsage]
+    def next_key(self, key: str, err_msg: None|str) -> KeyInspector:
+        return self._checker._next_key(key, err_msg) # pyright: ignore[reportPrivateUsage]
 
     def finish(self) -> Checker:
         return self._checker
@@ -46,7 +47,7 @@ class ActionStartAsInt(ActionStartInterface):
     def _check(self, key: str, value: Any, output_dict: dict[str, str | int]) -> None | CheckError:
         if not isinstance(value, int): return {
             'key': key,
-            'error': "int: not of type int"
+            'error': self._err_msg
         }
 
         for action in self._actions:

@@ -9,13 +9,14 @@ if TYPE_CHECKING:
 
 class ActionStrOnlyChars(ActionStrInterface):
 
-    def __init__(self, valid_chars: str) -> None:
+    def __init__(self, valid_chars: str, err_msg: None|str) -> None:
         self._valid_chars = valid_chars
+        self._err_msg = err_msg
 
     def execute(self, key: str, value: str) -> None | CheckError:
         for char in value:
             if char not in self._valid_chars:
                 return {
                     'key': key,
-                    'error': "str: only chars"
+                    'error': None if self._err_msg is None else self._err_msg.format(constraint=self._valid_chars)
                 }

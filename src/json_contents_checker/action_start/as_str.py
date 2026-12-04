@@ -16,28 +16,29 @@ if TYPE_CHECKING:
 
 class ActionStartAsStr(ActionStartInterface):
 
-    def __init__(self, checker: Checker) -> None:
+    def __init__(self, checker: Checker, err_msg: None|str) -> None:
         self._actions: list[ActionStrInterface] = []
         self._checker = checker
+        self._err_msg = err_msg
 
-    def min_len(self, l: int):
-        self._actions.append(ActionStrMinLen(l))
+    def min_len(self, l: int, err_msg: None|str=None):
+        self._actions.append(ActionStrMinLen(l, err_msg))
         return self
 
-    def max_len(self, l: int):
-        self._actions.append(ActionStrMaxLen(l))
+    def max_len(self, l: int, err_msg: None|str=None):
+        self._actions.append(ActionStrMaxLen(l, err_msg))
         return self
 
-    def only_chars(self, valid_chars: str):
-        self._actions.append(ActionStrOnlyChars(valid_chars))
+    def only_chars(self, valid_chars: str, err_msg: None|str=None):
+        self._actions.append(ActionStrOnlyChars(valid_chars, err_msg))
         return self
 
-    def no_chars(self, invalid_chars: str):
-        self._actions.append(ActionStrNoChars(invalid_chars))
+    def no_chars(self, invalid_chars: str, err_msg:None|str=None):
+        self._actions.append(ActionStrNoChars(invalid_chars, err_msg))
         return self
 
-    def next_key(self, key: str) -> KeyInspector:
-        return self._checker._next_key(key) # pyright: ignore[reportPrivateUsage]
+    def next_key(self, key: str, err_msg: None|str=None) -> KeyInspector:
+        return self._checker._next_key(key, err_msg) # pyright: ignore[reportPrivateUsage]
 
     def finish(self) -> Checker:
         return self._checker
@@ -45,7 +46,7 @@ class ActionStartAsStr(ActionStartInterface):
     def _check(self, key: str, value: Any, output_dict: dict[str, str | int]) -> None | CheckError:
         if not isinstance(value, str): return {
             'key': key,
-            'error': "str: not of type str"
+            'error': self._err_msg
         }
 
         for action in self._actions:

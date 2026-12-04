@@ -176,32 +176,32 @@ if __name__ == "__main__":
 
 
 
-# checker = (Checker()
-#     .inspect_key("username")
-#         .as_str()
-#         .min_len(4)
-#         .max_len(32)
-#         .only_chars("abcdefghijklmnopqrstuvwxyz")
-#         # the username has to be at least 4 chars long, but not more than 32
-#         # and may only consist of the letters a-z
+checker = (Checker()
+    .inspect_key("username", "Username was not supplied")
+        .as_str("Username is not a string")
+        .min_len(4, "Username is too short (min len: {constraint})")
+        .max_len(32, "Username is to long")
+        .only_chars("abcdefghijklmnopqrstuvwxyz", "Username contains invalid characters")
+        # the username has to be at least 4 chars long, but not more than 32
+        # and may only consist of the letters a-z
 
-#     .next_key("email")
-#         .as_str()
-#         .max_len(128)
-#         .min_len(4)
+    .next_key("email")
+        .as_str()
+        .max_len(128)
+        .min_len(4)
 
-#     .next_key("password")
-#         .as_str()
-#         .max_len(256)
-#         .min_len(12)
+    .next_key("password")
+        .as_str()
+        .max_len(256)
+        .min_len(12)
 
-#     .finish()
-# )
+    .finish()
+)
 
-# result = checker.check(CheckTypeFlaskArgs({"username": "foo"}))
+result = checker.check(CheckTypeFlaskArgs({"username": "foo"}))
 
-# if result is None:
-#     print("all args OK")
-# else:
-#     print("Error:")
-#     print(result)
+if result is None:
+    print("all args OK")
+else:
+    print("Error:")
+    print(result)

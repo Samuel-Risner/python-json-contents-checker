@@ -15,7 +15,7 @@ class ActionStartInterface(ABC):
         pass
 
     @abstractmethod
-    def next_key(self, key: str) -> KeyInspector:
+    def next_key(self, key: str, err_msg: None|str) -> KeyInspector:
         pass
 
     @abstractmethod

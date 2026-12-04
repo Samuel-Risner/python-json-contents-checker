@@ -53,7 +53,7 @@ checker = (Checker()
 
 After creating the `Checker` instance, creating the rules and calling `finished` the actual data checks can be done.
 
-Do so by wrapping the received data in a `CheckType...` class
+Do so by wrapping the received data in a `CheckType...` class.
 
 class | usage
 --- | ---
@@ -89,7 +89,7 @@ result = checker.check(
 
 If all the checks were successful `None` is returned, otherwise an object with the keys `key` and `error` is returned.
  - `key`: the key where the error occurred
- - `error` short error message
+ - `error`: `None` or a custom error message (see [here](#custom-error-messages) for more info on custom error messages)
 
 ```py
 checker = ...
@@ -104,8 +104,46 @@ else:
     # Error:
     # {
     #     'key': 'key_where_error_occurred',
-    #     'error': 'short error message'
+    #     'error': None
     # }
+```
+
+### Custom error messages
+
+Custom error messages are added when creating the `Checker` object.
+
+Example code:
+
+```py
+from json_contents_checker import Checker
+
+
+checker = (Checker()
+    .inspect_key("username", "Username was not supplied")
+        .as_str("Username is not a string")
+        .min_len(4, "Username is too short")
+        .max_len(32, "Username is to long")
+        .only_chars("abcdefghijklmnopqrstuvwxyz", "Username contains invalid characters")
+    .finish()
+)
+```
+
+When using functions that use constraints (e.g. `min_len`, `max_len` etc.) the constraint can be used in the error message by using `{constraint}`.
+
+Example code:
+
+```py
+from json_contents_checker import Checker
+
+
+checker = (Checker()
+    .inspect_key("username", "Username was not supplied")
+        .as_str("Username is not a string")
+        .min_len(4, "Username is too short (min len: {constraint})")
+        .max_len(32, "Username is to long (min len: {constraint})")
+        .only_chars("abcdefghijklmnopqrstuvwxyz", "Username contains invalid characters (valid characters: {constraint})")
+    .finish()
+)
 ```
 
 ## Example code
@@ -206,6 +244,10 @@ All the versions starting with `0.0.` are test versions
 ## `1.0.0`
 
 Basic implementation
+
+## `1.0.1`
+
+ - added custom error messages
 
 # Links
 
