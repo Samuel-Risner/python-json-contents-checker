@@ -299,6 +299,10 @@ Basic implementation
  - moved `CheckTypeFlaskArgs`and `CheckTypeJsonArgs` into `check_...` functions
  - added chained checks
 
+## `1.0.2`
+
+ - improved typing
+
 # Links
 
 [GitHub](https://github.com/Samuel-Risner/python-json-contents-checker)
