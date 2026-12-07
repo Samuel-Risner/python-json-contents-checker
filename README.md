@@ -12,7 +12,7 @@ The library then compares the provided data against these definitions and report
 
 This approach helps to keep input validation consistent and readable.
 
-# How to use
+# Docs
 
 ## Installation
 
