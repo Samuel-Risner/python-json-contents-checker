@@ -1,5 +1,5 @@
 from __future__ import annotations
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from .action_start.as_str import ActionStartAsStr
 from .action_start.as_int import ActionStartAsInt
@@ -34,7 +34,12 @@ class KeyInspector():
             self._action_start = ActionStartAsEmail(self._checker, err_msg, err_msg_override)
             return self._action_start
 
-    def _check(self, check_type: CheckTypesInterface, output_dict: dict[str, str | int]) -> None | CheckError:
+    def _check(
+            self,
+            check_type: CheckTypesInterface,
+            output_dict: dict[Any, Any]
+        ) -> None | CheckError:
+        
         value = check_type.get_value(self._key)
 
         if value is None: return {

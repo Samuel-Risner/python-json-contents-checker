@@ -44,7 +44,7 @@ class ActionStartAsInt(ActionStartInterface):
     def finish(self) -> Checker:
         return self._checker
 
-    def _check(self, key: str, value: Any, output_dict: dict[str, str | int]) -> None | CheckError:
+    def _check(self, key: str, value: Any, output_dict: dict[Any, Any]) -> None | CheckError:
         if not isinstance(value, int): return {
             'key': key,
             'error': self._err_msg

@@ -14,13 +14,13 @@ class ActionStartDud(ActionStartInterface):
     def __init__(self, checker: Checker) -> None:
         self._checker = checker
 
-    def next_key(self, key: str) -> KeyInspector:
-        return self._checker._next_key(key) # pyright: ignore[reportPrivateUsage]
+    def next_key(self, key: str, err_msg: None|str) -> KeyInspector:
+        return self._checker._next_key(key, err_msg) # pyright: ignore[reportPrivateUsage]
 
     def finish(self) -> Checker:
         return self._checker
 
-    def _check(self, key: str, value: Any) -> None | CheckError:
+    def _check(self, key: str, value: Any, output_dict: dict[Any, Any]) -> None | CheckError:
         return {
             'key': key,
             "error": "no check set"
